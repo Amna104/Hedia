@@ -1,11 +1,31 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
-import {defineConfig} from 'vite';
+import {defineConfig, type Plugin} from 'vite';
+
+function resolveAppOrigin(): string {
+  const raw = (process.env.APP_URL || process.env.VITE_APP_URL || '').trim();
+  if (!raw) return '';
+  try {
+    return new URL(raw).origin;
+  } catch {
+    return raw.replace(/\/+$/, '');
+  }
+}
+
+function seoMetadataPlugin(): Plugin {
+  return {
+    name: 'seo-metadata-origin',
+    transformIndexHtml(html) {
+      const origin = resolveAppOrigin();
+      return html.replaceAll('__APP_ORIGIN__', origin);
+    },
+  };
+}
 
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss()],
+    plugins: [react(), tailwindcss(), seoMetadataPlugin()],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

@@ -63,6 +63,22 @@ const SectionFallback: React.FC<{ id?: string; bg: string; minH: string }> = ({
 
 export default function App() {
   useEffect(() => {
+    const origin = window.location.origin;
+    const canonicalUrl = `${origin}${window.location.pathname}`;
+    const ogImageUrl = `${origin}/og-image.jpg`;
+
+    const canonicalLink = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonicalLink) canonicalLink.href = canonicalUrl;
+
+    const ogUrlMeta = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
+    if (ogUrlMeta) ogUrlMeta.content = canonicalUrl;
+
+    const ogImageMeta = document.querySelector<HTMLMetaElement>('meta[property="og:image"]');
+    if (ogImageMeta) ogImageMeta.content = ogImageUrl;
+
+    const twitterImageMeta = document.querySelector<HTMLMetaElement>('meta[name="twitter:image"]');
+    if (twitterImageMeta) twitterImageMeta.content = ogImageUrl;
+
     const idlePrefetch = window.setTimeout(() => {
       void Promise.all([
         loadProblemSection(),
