@@ -414,18 +414,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ heroReady = true }) =>
                   duration: shouldReduceMotion ? 0 : 0.5,
                   ease: H1_EASE,
                 }}
-                className="relative z-10 w-full h-full will-change-transform"
+                className="relative z-10 w-full h-full"
               >
                 <img
                   src={hediaPortrait}
                   alt="Hedia Zadeh, LinkedIn personal brand strategist"
-                  width={596}
-                  height={752}
+                  width={1192}
+                  height={1504}
                   loading="eager"
                   decoding="async"
                   fetchPriority="high"
                   referrerPolicy="no-referrer"
-                  className="block w-full h-full object-contain object-top contrast-[1.03] saturate-[0.98] [mask-image:linear-gradient(to_bottom,#000_86%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,#000_86%,transparent_100%)] drop-shadow-[0_24px_38px_rgba(20,4,12,0.52)]"
+                  className="block w-full h-full object-contain object-top [mask-image:linear-gradient(to_bottom,#000_80%,rgba(0,0,0,0.55)_92%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,#000_80%,rgba(0,0,0,0.55)_92%,transparent_100%)] drop-shadow-[0_18px_32px_rgba(18,4,11,0.45)]"
                 />
               </motion.div>
             </div>
